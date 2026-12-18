@@ -28,6 +28,8 @@
   --line:#E8EDF3;
   --highlight:#0B72A6;
   --coral-ink:#B8321F;
+  --warn:#B54708;
+  --alert-ink:#B42318;
   --tint:#E5F3FB;
   --nm-dark:#E3E9F0;
   --nm-light:#FFFFFF;
@@ -43,6 +45,8 @@
   --line:#30384B;
   --highlight:#6FD0F7;
   --coral-ink:#FF8A79;
+  --warn:#FFB45E;
+  --alert-ink:#FF8A80;
   --tint:#283548;
   --nm-dark:#161A25;
   --nm-light:#2E364B;
@@ -147,7 +151,8 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
   background:var(--paper);box-shadow:inset 2px 2px 4px var(--nm-dark),inset -2px -2px 4px var(--nm-light);border-radius:999px
 }
 .pill,.dark .pill {--badge:var(--highlight)}
-.pill.warn,.pill.queue,.dark .pill.warn,.dark .pill.queue {--badge:var(--coral-ink)}
+.pill.warn,.dark .pill.warn {--badge:var(--warn)}
+.pill.queue,.dark .pill.queue {--badge:var(--highlight)}
 .pill.watering,.dark .pill.watering {--badge:var(--highlight)}
 
 /* Hero + directory art */
@@ -165,14 +170,14 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .health-ring {background:var(--paper);box-shadow:var(--pressed)}
 .health-ring div {background:var(--paper);box-shadow:var(--raised)}
 .health-body dt::before {background:var(--brand)}
-.health-body div:nth-child(2) dt::before {background:var(--alert)}
+.health-body div:nth-child(2) dt::before {background:#F79009}
 .health-body div:nth-child(3) dt::before {background:var(--paper);box-shadow:inset 2px 2px 3px var(--nm-dark),inset -2px -2px 3px var(--nm-light)}
 .health-body dl div {padding:10px 14px;border-radius:14px;box-shadow:var(--pressed)}
 .run-summary div svg,.map-metrics .card svg {background:var(--paper);box-shadow:var(--pressed);border-radius:50%}
 .run-summary[data-running=true] div:first-child svg {color:var(--brand);background:var(--paper)}
 .map-metrics .card:nth-child(2) svg,.dark .map-metrics .card:nth-child(2) svg {color:var(--brand)}
 .map-metrics .card:nth-child(3) svg,.dark .map-metrics .card:nth-child(3) svg {color:var(--highlight)}
-.map-metrics .card:last-child svg,.dark .map-metrics .card:last-child svg {color:var(--alert)}
+.map-metrics .card:last-child svg,.dark .map-metrics .card:last-child svg {color:var(--warn)}
 
 /* Maps */
 .map-board {background:var(--paper)}
@@ -181,17 +186,19 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .map-zone[data-state="Watering"],.map-key.running {background:var(--brand);color:#0F1E2E}
 .map-zone[data-state="Queued"],.map-key.queued {background:#FFB1A6;color:#3A140E}
 .map-zone[aria-pressed="true"],.map-shared[aria-pressed="true"] {box-shadow:var(--pressed)}
-.map-markers .marker-alert {color:var(--alert)}
-.notice {border-left-color:var(--alert)}
+.map-markers .marker-alert {color:var(--warn)}
+.notice {border-left-color:#F79009}
 
 /* Workspace dashboard */
 .farm-metrics a,.field-list,.field-map {background:var(--paper);border:0;border-radius:var(--nm-radius);box-shadow:var(--lift)}
 .farm-metrics a:hover {border-color:transparent;box-shadow:var(--raised)}
 .farm-metrics a {--tone:var(--highlight)}
-.farm-metrics a[data-tone=warning],.farm-metrics a[data-tone=error],.zone-state,.dark .farm-metrics a[data-tone=warning],.dark .farm-metrics a[data-tone=error],.dark .zone-state {--tone:var(--coral-ink)}
+.farm-metrics a[data-tone=warning],.zone-state,.dark .farm-metrics a[data-tone=warning],.dark .zone-state {--tone:var(--warn)}
+.farm-metrics a[data-tone=error],.dark .farm-metrics a[data-tone=error] {--tone:var(--alert-ink)}
 .farm-metrics a[data-tone=water],.zone-state[data-state=Watering],.dark .farm-metrics a[data-tone=water],.dark .zone-state[data-state=Watering] {--tone:var(--highlight)}
 .farm-metrics a>svg {background:var(--paper);box-shadow:var(--pressed);border-radius:50%;color:var(--brand)}
-.farm-metrics a[data-tone=warning]>svg,.farm-metrics a[data-tone=error]>svg {color:var(--alert)}
+.farm-metrics a[data-tone=warning]>svg {color:var(--warn)}
+.farm-metrics a[data-tone=error]>svg {color:var(--alert)}
 .field-rows button {border-radius:14px}
 .field-rows button:hover {background:var(--paper);box-shadow:var(--raised)}
 .field-rows button[aria-pressed=true] {background:var(--paper);border-color:transparent;box-shadow:var(--pressed)}
