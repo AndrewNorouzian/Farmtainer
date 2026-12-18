@@ -7,14 +7,14 @@
 :root,:root.dark {
   --brand:#28B4F0;
   --coral:#FF614C;
-  --accent:#FF614C;
-  --accent-hover:#FF7A68;
-  --on-accent:#1F2A3A;
-  --alert:#D92D20;
+  --accent:#28B4F0;
+  --accent-hover:#4CC3F4;
+  --on-accent:#0F1E2E;
+  --alert:#C01048;
   --edge:transparent;
   --chart-top:#28B4F0;
   --chart-mid:#28B4F0;
-  --chart-end:#0B72A6;
+  --chart-end:#FF614C;
   --nm-radius:20px;
   font-family:"Plus Jakarta Sans Variable","Inter Variable","Vazirmatn Variable","Segoe UI",sans-serif;
 }
@@ -28,8 +28,9 @@
   --line:#E8EDF3;
   --highlight:#0B72A6;
   --coral-ink:#B8321F;
-  --warn:#B54708;
-  --alert-ink:#B42318;
+  --warn:#8A5A00;
+  --warn-dot:#F5B400;
+  --alert-ink:#A11043;
   --tint:#E5F3FB;
   --nm-dark:#E3E9F0;
   --nm-light:#FFFFFF;
@@ -45,8 +46,9 @@
   --line:#30384B;
   --highlight:#6FD0F7;
   --coral-ink:#FF8A79;
-  --warn:#FFB45E;
-  --alert-ink:#FF8A80;
+  --warn:#FFD166;
+  --warn-dot:#FFC233;
+  --alert-ink:#FF8FB1;
   --tint:#283548;
   --nm-dark:#161A25;
   --nm-light:#2E364B;
@@ -91,7 +93,7 @@ dialog::backdrop {background:#1F2A3A66}
 .account-bar .account-tabs a {color:var(--muted);border-radius:14px;min-height:44px}
 .account-bar .account-tabs a:hover {background:var(--paper);color:var(--ink);box-shadow:var(--raised)}
 .account-bar .account-tabs a[aria-current=page] {background:var(--paper);color:var(--ink);box-shadow:var(--pressed)}
-.account-bar .account-tabs a[aria-current=page] svg {color:var(--coral)}
+.account-bar .account-tabs a[aria-current=page] svg {color:var(--brand)}
 .account-bar .account-inner .theme-switch {background:var(--paper);color:var(--muted);box-shadow:var(--raised)}
 .account-bar .account-inner .theme-switch:hover {color:var(--ink);background:var(--paper)}
 .account-bar .account-inner .avatar,.account-inner .avatar {background:var(--coral);color:#1F2A3A;box-shadow:var(--raised);font-weight:800}
@@ -102,7 +104,7 @@ dialog::backdrop {background:#1F2A3A66}
 .shell aside nav a:first-child {border-bottom-color:var(--line)}
 .shell aside nav a:hover {background:var(--paper);color:var(--ink);box-shadow:var(--raised)}
 .shell aside nav a.active {background:var(--paper);color:var(--ink);box-shadow:var(--pressed);font-weight:700}
-.shell aside nav a.active svg {color:var(--coral)}
+.shell aside nav a.active svg {color:var(--brand)}
 .nav-caption,.shell .sidebar-foot small,.site-picker label {color:var(--muted)}
 .shell .sidebar-foot {border-color:var(--line)}
 .sidebar-foot .avatar {background:var(--coral);color:#1F2A3A;box-shadow:var(--raised)}
@@ -166,18 +168,18 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 /* Reports + charts */
 .water-track {background:var(--paper);box-shadow:var(--pressed);border-radius:12px;padding:4px}
 .water-track i {background:linear-gradient(180deg,#5CC8F5,var(--brand));border-radius:9px;box-shadow:2px 3px 6px var(--shade)}
-.water-bars li:last-child i,.water-bars li:hover i {background:linear-gradient(180deg,#1E8CBC,#0B72A6)}
+.water-bars li:last-child i,.water-bars li:hover i {background:linear-gradient(180deg,#FF8A79,var(--coral))}
 .health-ring {background:var(--paper);box-shadow:var(--pressed)}
 .health-ring div {background:var(--paper);box-shadow:var(--raised)}
 .health-body dt::before {background:var(--brand)}
-.health-body div:nth-child(2) dt::before {background:#F79009}
+.health-body div:nth-child(2) dt::before {background:var(--warn-dot)}
 .health-body div:nth-child(3) dt::before {background:var(--paper);box-shadow:inset 2px 2px 3px var(--nm-dark),inset -2px -2px 3px var(--nm-light)}
 .health-body dl div {padding:10px 14px;border-radius:14px;box-shadow:var(--pressed)}
 .run-summary div svg,.map-metrics .card svg {background:var(--paper);box-shadow:var(--pressed);border-radius:50%}
 .run-summary[data-running=true] div:first-child svg {color:var(--brand);background:var(--paper)}
 .map-metrics .card:nth-child(2) svg,.dark .map-metrics .card:nth-child(2) svg {color:var(--brand)}
 .map-metrics .card:nth-child(3) svg,.dark .map-metrics .card:nth-child(3) svg {color:var(--highlight)}
-.map-metrics .card:last-child svg,.dark .map-metrics .card:last-child svg {color:var(--warn)}
+.map-metrics .card:last-child svg,.dark .map-metrics .card:last-child svg {color:var(--warn-dot)}
 
 /* Maps */
 .map-board {background:var(--paper)}
@@ -186,8 +188,8 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .map-zone[data-state="Watering"],.map-key.running {background:var(--brand);color:#0F1E2E}
 .map-zone[data-state="Queued"],.map-key.queued {background:#FFB1A6;color:#3A140E}
 .map-zone[aria-pressed="true"],.map-shared[aria-pressed="true"] {box-shadow:var(--pressed)}
-.map-markers .marker-alert {color:var(--warn)}
-.notice {border-left-color:#F79009}
+.map-markers .marker-alert {color:var(--warn-dot)}
+.notice {border-left-color:var(--warn-dot)}
 
 /* Workspace dashboard */
 .farm-metrics a,.field-list,.field-map {background:var(--paper);border:0;border-radius:var(--nm-radius);box-shadow:var(--lift)}
@@ -197,7 +199,7 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .farm-metrics a[data-tone=error],.dark .farm-metrics a[data-tone=error] {--tone:var(--alert-ink)}
 .farm-metrics a[data-tone=water],.zone-state[data-state=Watering],.dark .farm-metrics a[data-tone=water],.dark .zone-state[data-state=Watering] {--tone:var(--highlight)}
 .farm-metrics a>svg {background:var(--paper);box-shadow:var(--pressed);border-radius:50%;color:var(--brand)}
-.farm-metrics a[data-tone=warning]>svg {color:var(--warn)}
+.farm-metrics a[data-tone=warning]>svg {color:var(--warn-dot)}
 .farm-metrics a[data-tone=error]>svg {color:var(--alert)}
 .field-rows button {border-radius:14px}
 .field-rows button:hover {background:var(--paper);box-shadow:var(--raised)}
@@ -205,3 +207,8 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .zone-id {background:var(--paper);box-shadow:var(--pressed);border-radius:10px}
 .zone-tag[aria-pressed=true],.zone-tag:hover {background:var(--accent);color:var(--on-accent)}
 .field-action {border-color:var(--line)}
+
+/* Stop / running state: crimson, clearly apart from coral Start run */
+.workspace button.button.stop-run,.dark .workspace button.button.stop-run {background:var(--alert);color:#FFFFFF;box-shadow:var(--raised)}
+.workspace button.button.stop-run:hover {background:#A80E3F}
+.run-banner,.workspace .run-banner {border-bottom-color:var(--alert)}
