@@ -21,6 +21,8 @@ import './redesign.css'
 import './glass.css'
 import './operations.css'
 import {centralTabs} from './CentralSections'
+import '@fontsource-variable/plus-jakarta-sans'
+import './neumorphic.css'
 
 const pages=[
   ['overview','Dashboard',LayoutGrid],['maps','Maps',Map],['irrigation','Irrigation',Droplet],['zones','Zones & houses',Layers],
