@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#1E6854"/><stop offset=".34" stop-color="#123F38"/>
+      <stop offset=".67" stop-color="#0c312c"/><stop offset="1" stop-color="#081F22"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#377f61"/><stop offset=".47" stop-color="#21604a" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#083731" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x2="1" y2=".2">
+      <stop stop-color="#0c5545"/><stop offset=".45" stop-color="#1b8a64"/><stop offset="1" stop-color="#30ad75" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1=".15" y1=".2" x2=".64" y2="1">
+      <stop stop-color="#25926e"/><stop offset=".55" stop-color="#07564c"/><stop offset="1" stop-color="#157158" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#56E6AC" stop-opacity=".36"/><stop offset=".6" stop-color="#30ce86" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="tide" x1="0" y1=".4" x2="1" y2=".7">
+      <stop stop-color="#167158"/><stop offset=".42" stop-color="#1E6854"/><stop offset=".87" stop-color="#103F34"/><stop offset="1" stop-color="#051c19"/>
+    </linearGradient>
+    <filter id="diffuse" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+    <path id="sweep" d="M-50 450C463 340 512 944 1020 625S1421 154 1690 96V1050H-50Z"/>
+    <path id="flow" d="M-80 680C331 195 527 905 1078 553S1490 321 1680 288"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <ellipse cx="1210" cy="119" rx="667" ry="477" fill="url(#light)"/>
+  <g filter="url(#diffuse)">
+    <ellipse cx="0" cy="400" rx="490" ry="248" fill="#0e3d2e" opacity=".66"/>
+    <ellipse cx="710" cy="-125" rx="405" ry="256" fill="#0a2122" opacity=".63"/>
+    <ellipse cx="1600" cy="200" rx="225" ry="395" fill="#041718" opacity=".57"/>
+  </g>
+  <use href="#sweep" fill="url(#ridge)" opacity=".58"/>
+  <use href="#sweep" fill="url(#mist)" stroke="#8afac6" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M-70 72C440 118 298 647 978 529S1400 84 1660 220V1100H-70Z" fill="url(#lake)" opacity=".78"/>
+  <g stroke="#8afac6" opacity=".17">
+    <use href="#flow"/><use href="#flow" y="9"/><use href="#flow" y="21"/><use href="#flow" y="36"/><use href="#flow" y="54"/><use href="#flow" y="75"/>
+  </g>
+  <path d="M-20 845C427 484 704 1002 1082 727S1492 292 1680 472V1100H-20Z" fill="url(#tide)" opacity=".6"/>
+  <path d="M-70 565C320 438 496 1022 932 861S1486 433 1660 589V1100H-70Z" fill="url(#mist)" stroke="#8afac6" stroke-opacity=".44"/>
+  <path d="M-50 944Q262 649 746 863T1670 717V1050H-50Z" fill="url(#mist)" opacity=".76"/>
+  <ellipse cx="500" cy="1025" rx="495" ry="167" fill="#036345" opacity=".68" filter="url(#diffuse)"/>
+</svg>

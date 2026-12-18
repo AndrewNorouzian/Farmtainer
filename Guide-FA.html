@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای نصب و اجرای The Farm Trainers</title>
+<style>
+body{background:#f2f6f1;color:#193529;font:17px/2 Tahoma,sans-serif;margin:0 auto;padding:24px;max-width:820px}section{background:white;border:1px solid #dfe9df;padding:14px 24px;border-radius:16px;margin:14px 0}h1,h2{line-height:1.55}h2{font-size:21px}bdi,code,pre{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}pre{background:#18392c;color:white;border-radius:10px;padding:12px;overflow:auto;text-align:left}a{color:#176442}li{margin:8px 0}ol,ul{padding-right:22px}
+</style>
+<h1>راهنمای ویندوز برای The Farm Trainers</h1>
+<section><h2>۱. اجرای روزمره با دوبار کلیک</h2>
+<ol><li>کلیدهای <bdi>Windows + E</bdi> را بزنید تا پنجرهٔ فایل‌ها باز شود. با <bdi>Alt + D</bdi> نوار آدرس را انتخاب کنید. مسیر زیر را کپی کنید و Enter بزنید.
+<pre>D:\Work\Androw\farm-react</pre></li>
+<li>روی <bdi>Start-Farm.cmd</bdi> دوبار کلیک کنید. اگر پسوندها مخفی باشند، نام فایل <bdi>Start-Farm</bdi> است. اگر سایت از قبل فعال باشد، مرورگر باز می‌شود و پنجرهٔ جدید خودکار بسته می‌شود. در اجرای اول، پنجره‌ای را که پیام Local نشان می‌دهد باز نگه دارید.</li>
+<li>مرورگر خودکار باز می‌شود. اگر باز نشد، این <a href="http://127.0.0.1:5173/">نشانی محلی</a> را در همان کامپیوتر باز کنید.
+<pre>http://127.0.0.1:5173/</pre></li>
+<li>برای توقف، به پنجرهٔ فرمان برگردید و <bdi>Ctrl + C</bdi> را بزنید. اگر پیام <bdi>Terminate batch job?</bdi> ظاهر شد، Y و سپس Enter بزنید. برای دفعهٔ بعد دوباره روی فایل اجرا کلیک کنید.</li></ol>
+<p>پنجرهٔ فرمان فایل‌های رابط کاربری را به مرورگر می‌رساند. پروژه به پایگاه داده یا بک‌اند نیاز ندارد. فایل <bdi>index.html</bdi> در این نسخه از طریق Vite اجرا می‌شود.</p></section>
+<section><h2>۲. اولین تمرین با مزرعهٔ نمونه</h2>
+<ol><li>در نمای کوچک، با دکمهٔ سه‌خط بالا منو را باز کنید. از قسمت Workspace گزینهٔ Willow Creek Farm را انتخاب کنید.</li>
+<li>روی Open irrigation کلیک کنید. کنار North Orchard دکمهٔ Start run را بزنید. باید Running نمایش داده شود.</li>
+<li>کنار East Field دکمهٔ Queue run را بزنید. با Complete current run ناحیهٔ دوم شروع می‌شود. با Stop run عملیات را پایان دهید.</li>
+<li>در Reports &amp; logs رویدادها را ببینید. Export log CSV فایل تاریخچه را در مرورگر دانلود می‌کند.</li></ol>
+<p>آبیاری و داده‌های حسگرها نمایشی‌اند. در Programs زمان و مدت برنامه ثبت می‌شود. برای شبیه‌سازی، Run now را بزنید و پایان عملیات را دستی ثبت کنید.</p></section>
+<section><h2>۳. ساخت مزرعه یا گلخانهٔ خودتان</h2>
+<ol><li>روی New Trainer کلیک کنید، نام بدهید، مدل Farm یا Greenhouse را انتخاب کنید و Create Trainer را بزنید.</li>
+<li>در Trainer settings گزینهٔ Irrigation را فعال کنید. در Zones &amp; houses روی Add zone یا Add house بزنید، نام و محصول را وارد و ذخیره کنید.</li>
+<li>در Equipment گزینهٔ Add device را بزنید. برای پمپ مشترک، نوع Pump، محدودهٔ Shared و وضعیت Online را انتخاب کنید. برای شیر، Valve و نام ناحیه را انتخاب کنید.</li>
+<li>از Programs و New program برنامهٔ آبیاری را ذخیره کنید. از انتخاب‌گر Workspace بین مجموعه‌ها جابه‌جا شوید.</li></ol>
+<p>اطلاعات فقط در همان مرورگر، همان پروفایل و همان نشانی ذخیره می‌شود. مرور خصوصی، پاک‌کردن داده‌های سایت یا تغییر آدرس ممکن است موجب از دست رفتن داده یا نمایش یک نمونهٔ تازه شود. داده‌های نسخهٔ قدیمی در آدرس دیگر خودکار منتقل نمی‌شوند. CSV فقط تاریخچهٔ عملیات است.</p></section>
+<section><h2>۴. نصب روی رایانهٔ دیگر</h2>
+<ol><li>پوشهٔ پروژه را همراه src، public، فایل‌های تنظیمات، package.json و package-lock.json کپی کنید. پوشه‌های node_modules و dist قابل ساخت مجدد هستند.</li>
+<li>از <a href="https://nodejs.org/">سایت رسمی Node.js</a> نسخهٔ LTS ویندوز را دریافت کنید. نسخهٔ استفاده‌شده در این پروژه <bdi>24.12.0</bdi> است. نصب‌کننده را با تنظیمات پیش‌فرض شامل npm اجرا و پس از پایان پنجره‌های فرمان قبلی را ببندید.</li>
+<li>به اینترنت وصل شوید و Start-Farm.cmd را اجرا کنید. در اولین اجرا اگر وابستگی‌ها موجود نباشند، نصب به‌صورت خودکار انجام می‌شود. دریافت بسته‌ها ممکن است چند دقیقه طول بکشد.</li></ol></section>
+<section><h2>۵. اجرای دستی و رفع خطا</h2>
+<p>داخل پوشهٔ پروژه، در نوار آدرس پنجرهٔ فایل‌ها عبارت <bdi>cmd</bdi> را بنویسید و Enter بزنید. هر دستور را جداگانه وارد کنید و پیش از دستور بعدی منتظر پایان آن بمانید. دو فرمان زیر شمارهٔ نسخه‌ها را نمایش می‌دهند.</p>
+<pre>node -v
+npm.cmd -v</pre>
+<p>برای نصب دوبارهٔ وابستگی‌های ناقص ابتدا اجرای قبلی را متوقف کنید. این فرمان پوشهٔ وابستگی‌ها را از روی نسخه‌های ثبت‌شده بازسازی می‌کند و اینترنت لازم دارد.</p>
+<pre>npm.cmd ci</pre>
+<p>برای اجرا از پنجرهٔ فرمان از دستور زیر استفاده کنید.</p><pre>npm.cmd run dev -- --open</pre>
+<ul><li>خطای <bdi>Port 5173 is already in use</bdi> یعنی این شماره در حال استفاده است. ابتدا نشانی بخش اول را باز کنید. اگر پروژهٔ دیگری روی آن اجرا می‌شود، پنجرهٔ همان پروژه را شناسایی کنید و در صورت نیاز آن را ببندید.</li>
+<li>پیام <bdi>npm is not recognized</bdi> یعنی ویندوز npm را پیدا نکرده است. پس از نصب Node.js پنجرهٔ فرمان تازه باز کنید.</li>
+<li>خطای <bdi>ENOENT package.json</bdi> معمولاً یعنی در پوشهٔ اشتباه هستید. مطمئن شوید package.json کنار Start-Farm.cmd دیده می‌شود.</li>
+<li>در خطای شبکه اتصال اینترنت و دسترسی به <bdi>registry.npmjs.org</bdi> را بررسی کنید و نصب را تکرار کنید.</li></ul></section>
+<section><h2>۶. فایل‌های اصلی و ساخت خروجی</h2>
+<p>صفحات در <bdi>src/main.tsx</bdi>، فرم‌ها در <bdi>src/Editor.tsx</bdi>، داده‌ها در <bdi>src/store.ts</bdi> و ظاهر در <bdi>src/style.css</bdi> هستند. برای کار عادی نیازی به ویرایش آن‌ها ندارید.</p>
+<p>برای ساخت نسخهٔ آمادهٔ میزبانی، دستور زیر را اجرا کنید. نتیجه در پوشهٔ dist قرار می‌گیرد. این دستور چیزی را روی اینترنت منتشر نمی‌کند.</p>
+<pre>npm.cmd run build</pre>
+<p>برای پیش‌نمایش خروجی ساخته‌شده، دستور زیر را بزنید و نشانی Local چاپ‌شده را باز کنید. داده‌های این نشانی ممکن است جدا باشند.</p>
+<pre>npm.cmd run preview</pre></section></html>
