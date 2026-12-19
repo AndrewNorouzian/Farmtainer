@@ -1429,3 +1429,50 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
   .compact aside .brand-mark{display:block}
 }
 @media(max-width:600px){.account-inner .brand-wordmark{height:24px}}
+
+/* ==== Minimalist theme ====
+   Flat white surfaces, hairline borders, no blur or gradients; colour only
+   where it carries meaning. Overrides the neumorphic tokens above (shadow
+   tokens become 1px rings, so nothing shifts). Remove this section to go back. */
+:root:not(.dark) {
+  --ground:#F7F7F5;
+  --paper:#FFFFFF;
+  --glass:#FFFFFF;
+  --dense:#FFFFFF;
+  --white:#FFFFFF;
+  --line:#E6E6E1;
+  --nm-dark:#E6E6E1;
+  --nm-light:#FFFFFF;
+  --tint:#EEF7FC;
+  --lift:0 0 0 1px #E6E6E1;
+  --raised:0 0 0 1px #E1E1DC;
+  --pressed:inset 0 0 0 999px #F2F2EF,inset 0 0 0 1px #E6E6E1;
+}
+:root.dark {
+  --ground:#0E1319;
+  --paper:#151B23;
+  --glass:#151B23;
+  --dense:#151B23;
+  --white:#151B23;
+  --line:#242C37;
+  --nm-dark:#242C37;
+  --nm-light:#151B23;
+  --tint:#17283A;
+  --lift:0 0 0 1px #242C37;
+  --raised:0 0 0 1px #2A3340;
+  --pressed:inset 0 0 0 999px #1B222C,inset 0 0 0 1px #242C37;
+}
+:root:not(.dark) .account-bar,:root:not(.dark) .workspace .topbar,.dark .account-bar,.dark .workspace .topbar {background:var(--ground);box-shadow:0 1px 0 var(--line)}
+:root:not(.dark) .shell aside,.dark .shell aside {background:var(--ground);box-shadow:1px 0 0 var(--line)}
+.panel,.card,.node-table-wrap,.workspace-card,.farm-metrics a,.field-list,.field-map {border-radius:14px}
+.workspace-card:hover,.farm-metrics a:hover {box-shadow:0 0 0 1px #CFCFC9}
+.dark .workspace-card:hover,.dark .farm-metrics a:hover {box-shadow:0 0 0 1px #34404F}
+.button.primary,.dark .button.primary,.irrigation-grid .button:not(:disabled),.landscape .button,.dark .landscape .button,.hero .button,.dark .hero .button,
+.chart-period button[aria-pressed=true],.node-method button[aria-pressed=true],.assistant-launch,.assistant-send {box-shadow:none}
+.metric-icon,.farm-metrics a>svg,.run-summary div svg,.map-metrics .card svg,.assistant-avatar {box-shadow:none;background:var(--tint)}
+.assistant,.dark .assistant {box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(15,25,40,.12)}
+.assistant-launch {box-shadow:0 6px 18px rgba(15,25,40,.16)}
+.assistant-msg.from-agent {box-shadow:none;background:var(--ground)}
+dialog,.dark dialog {box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(15,25,40,.18)}
+.water-track i {box-shadow:none}
+.health-ring div {box-shadow:none}

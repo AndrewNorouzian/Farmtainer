@@ -63,7 +63,7 @@ On Node.js 22, add `--experimental-strip-types` after `node`.
 
 ## Design
 
-The visual theme is soft neumorphism on warm sand (`#ECE6DC`), with light and dark modes. All styles live in one file, [`src/app.css`](src/app.css). Its last section holds the design settings: change the custom properties there to restyle the whole app.
+The visual theme is minimalist: flat white surfaces with hairline borders on an off-white page (`#F7F7F5`), with light and dark modes. All styles live in one file, [`src/app.css`](src/app.css). Its last section holds the design settings: change the custom properties there to restyle the whole app.
 
 | Colour | Hex | Used for |
 | --- | --- | --- |
