@@ -1,4 +1,4 @@
-# The Farm Tainers
+# Farmtainer
 
 **v0.1.0 · Frontend MVP**
 

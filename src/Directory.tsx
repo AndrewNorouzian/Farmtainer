@@ -4,6 +4,7 @@ import {ArrowUpRight, ChartColumn, Cpu, CreditCard, Layers, LayoutGrid, List, Mo
 import {centralTabs, CentralSections} from './CentralSections'
 import {areaName, nodeGroups, useFarm, type Trainer} from './store'
 import {Button} from './button'
+import {Wordmark} from './Logo'
 
 const tabIcons = [LayoutGrid, Users, Settings, CreditCard, ChartColumn]
 
@@ -26,7 +27,7 @@ export function Directory({page,title,trainers,dark,toggleTheme,create}:Director
   return <div className="directory">
     <header className="account-bar">
       <div className="account-inner">
-        <a href="#trainers" className="brand"><span className="brand-icon"><Sprout/></span>The Farm Tainers</a>
+        <a href="#trainers" className="brand" aria-label="Farmtainer"><Wordmark className="brand-wordmark"/></a>
         <nav className="account-tabs" aria-label="Tainers administration">
           {centralTabs.map(([id,label],i)=>{
             const Icon=tabIcons[i]

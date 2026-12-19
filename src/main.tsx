@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {LayoutGrid,Droplet,Layers,Cpu,Clock,ChartColumn,Settings,Sprout,Menu,Sun,Moon,Map,ChevronRight,TriangleAlert,PanelLeft,Warehouse,ChevronDown,UserRound} from 'lucide-react'
+import {LayoutGrid,Droplet,Layers,Cpu,Clock,ChartColumn,Settings,Menu,Sun,Moon,Map,ChevronRight,TriangleAlert,PanelLeft,Warehouse,ChevronDown,UserRound} from 'lucide-react'
 import {Panel,Row,Status} from './Panel'
 import {Overview} from './Overview'
 import {soilReading} from './monitoring'
@@ -16,6 +16,7 @@ import {TrainerPhotoSettings} from './TrainerPhotoSettings'
 import {Directory} from './Directory'
 import {centralTabs} from './CentralSections'
 import {Assistant} from './Assistant'
+import {Wordmark,LogoMark} from './Logo'
 import '@fontsource-variable/plus-jakarta-sans'
 
 const pages=[
@@ -251,7 +252,7 @@ function App(){
   return <div className={compact?"shell compact":"shell"}>
     {open&&<button className="nav-backdrop" aria-label="Close navigation" onClick={()=>setOpen(false)}/>}
     <aside id="sidebar" className={open?'open':''}>
-      <a aria-label="The Farm Tainers" className="brand" href="#overview" onClick={()=>setOpen(false)}><span className="brand-icon"><Sprout/></span><span>The Farm<br/>Tainers</span></a>
+      <a aria-label="Farmtainer" className="brand" href="#overview" onClick={()=>setOpen(false)}><LogoMark className="brand-mark"/><Wordmark className="brand-wordmark"/></a>
       <nav aria-label="Workspace"><a href="#trainers" title="All Tainers" aria-label="All Tainers"><Layers/><span>All Tainers</span></a><span className="nav-caption">Workspace</span>{pages.filter(([id])=>(irrigation||!requiresWater(id))&&(id!=='maps'||hasMaps)).map(([id,name,Icon])=>
         <a key={id} title={id==='zones'?area+'s':name} aria-label={id==='zones'?area+'s':name} href={'#'+id} aria-current={page===id?'page':undefined} className={page===id||(page==='setup'&&id==='settings')||(page==='programs'&&id==='irrigation')?'active':''} onClick={()=>setOpen(false)}><Icon/><span>{id==='zones'?area+'s':name}</span></a>)}</nav>
       <div className="sidebar-foot"><span className="avatar">FT</span><div><strong>Tainer owner</strong><small>Demo workspace</small></div></div>

@@ -1418,3 +1418,14 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .assistant-mic svg{width:19px;height:19px}
 .assistant-head .icon-button[aria-pressed=true]{color:var(--brand);box-shadow:var(--pressed)}
 .assistant-voice-note{margin:0;padding:0 16px 8px;font-size:13px;color:var(--warn)}
+
+/* ==== Logo (concept 16) ==== */
+.brand-wordmark{display:block;height:27px;width:auto;color:var(--ink);flex:none}
+.account-inner .brand-wordmark{height:29px}
+.brand-mark{display:none;width:42px;height:42px;flex:none;border-radius:12px;box-shadow:var(--raised)}
+.shell .brand{padding:4px 12px 0}
+@media(min-width:851px){
+  .compact aside .brand-wordmark{display:none}
+  .compact aside .brand-mark{display:block}
+}
+@media(max-width:600px){.account-inner .brand-wordmark{height:24px}}
