@@ -1,12 +1,10 @@
-# The Farm Trainers
+# The Farm Tainers
 
 **v0.1.0 · Frontend MVP**
 
-[Open the live demo on GitHub Pages](https://alirezakargar.github.io/The-Farm-Trainers-site/)
+[Open the live demo](https://andrewnorouzian.github.io/Farmtainer/)
 
-The [public site repository](https://github.com/alirezakargar/The-Farm-Trainers-site) contains only the static build. Publishing a new version requires updating that repository with the output of `npm run build`. Changes to this private repository do not deploy automatically.
-
-The Farm Trainers is an English-language workspace for managing farms, greenhouses, gardens, and custom growing sites. This release runs in the browser with sample data and simulated operations.
+The Farm Tainers is an English-language workspace for managing farms, greenhouses, gardens, and custom growing sites. Each site is called a **Tainer**. This release runs entirely in the browser with sample data and simulated operations.
 
 ## What you can try
 
@@ -14,25 +12,71 @@ The Farm Trainers is an English-language workspace for managing farms, greenhous
 - Open **Willow Creek Farm** to review irrigation, growing areas, equipment, alerts, and activity logs. Use **Irrigation** to start a simulated run and queue another zone.
 - Open **Maps** to switch between satellite and schematic views and toggle map layers. Use **Tainer settings → Map settings** to enter farm coordinates, draw zone boundaries, and place equipment.
 - Use **Tainer settings** to update the Tainer photo. Use **Reports & logs** to export activity as CSV.
+- Use the **Owner** menu in the top bar to preview the workspace as another user and role.
 
-User assignments, irrigation, and payments are simulated. Data stays in the current browser and is stored separately for each site address. The satellite view requires internet access, and its initial sample location is illustrative.
+User assignments, irrigation, and payments are simulated. Programs start manually; their times are saved but do not trigger runs. Data stays in the current browser and is stored separately for each site address. The satellite view requires internet access, and its initial sample location is illustrative.
 
-## Run on Windows
+## Deployment
 
-Use Node.js 24 LTS and npm. Double-click **Start-Farm.cmd** and keep its terminal open while using the site. On the first run it installs the project dependencies. The local address is [127.0.0.1:5173](http://127.0.0.1:5173/).
+Every push to `main` builds the site and publishes it to GitHub Pages through [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). The site is served at [andrewnorouzian.github.io/Farmtainer](https://andrewnorouzian.github.io/Farmtainer/).
 
-For a manual start, open a terminal in the project folder and run the following commands.
+One-time setup, if Pages is not yet enabled:
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+1. Make the repository public. GitHub Pages on a private repository requires a paid plan.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. In **Actions**, run **Deploy to GitHub Pages**, or push any commit to `main`.
+
+A run takes about a minute. Check the **Actions** tab for its status.
+
+## Run locally
+
+Use Node.js 24 LTS and npm.
+
+**Windows:** double-click **Start-Farm.cmd** and keep its terminal open while using the site. On the first run it installs the project dependencies. The local address is [127.0.0.1:5173](http://127.0.0.1:5173/).
+
+**Any platform:** open a terminal in the project folder and run the following commands.
+
+```sh
+npm ci
+npm run dev
 ```
+
+On Windows PowerShell, use `npm.cmd` in place of `npm`.
 
 To build and preview the static output, run the following commands. The build writes deployable files to `dist/`.
 
-```powershell
-npm.cmd run build
-npm.cmd run preview
+```sh
+npm run build
+npm run preview
 ```
 
-See the [Persian setup guide](Guide-FA.html) for step-by-step Windows instructions and the [project log](PROJECT-LOG.md) for approved changes.
+## Tests
+
+The tests cover the irrigation safety rules and dashboard logic. Node.js 24 runs them directly:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+On Node.js 22, add `--experimental-strip-types` after `node`.
+
+## Design
+
+The visual theme is soft neumorphism on warm sand (`#ECE6DC`), with light and dark modes. It lives in [`src/neumorphic.css`](src/neumorphic.css), which loads last and overrides the shared tokens from the earlier stylesheets.
+
+| Colour | Hex | Used for |
+| --- | --- | --- |
+| Sky blue | `#28B4F0` | Buttons, toggles, selected items, charts and online status |
+| Deep blue | `#09679A` | Links and small blue text |
+| Coral | `#FF614C` | Highlights such as the peak day, logo and avatar |
+| Gold | `#F5B400` · text `#8A5A00` | Warnings, such as a missing valve or an offline sensor |
+| Crimson | `#C01048` | Stop actions and errors |
+
+Text uses Plus Jakarta Sans, with Vazirmatn for Persian.
+
+## Project notes
+
+- Code identifiers, storage keys, and page addresses still use the earlier name *trainer* (for example `#trainers` and `farm-trainers-v1`). Renaming them would reset data saved in existing browsers.
+- [SITE_SPEC.md](SITE_SPEC.md) holds the approved simulator rules (Persian).
+- [PROJECT-LOG.md](PROJECT-LOG.md) records approved changes (Persian).
+- The [Persian setup guide](Guide-FA.html) gives step-by-step Windows instructions.
