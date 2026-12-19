@@ -64,8 +64,8 @@
 :root:not(.dark) {
   --ground:#ECE6DC;
   --pressed:inset 3px 3px 7px #D2C7B6,inset -3px -3px 7px #FFFFFF;
-  --lift:9px 9px 22px #CBBFAC,-9px -9px 22px #FFFFFF,inset 1px 1px 0 #FFFFFFCC,inset -1px -1px 0 #00000012;
-  --raised:5px 5px 12px #CBBFAC,-5px -5px 12px #FFFFFF,inset 1px 1px 0 #FFFFFFB3;
+  --lift:9px 9px 22px #CBBFAC,-9px -9px 22px #FFFFFF;
+  --raised:5px 5px 12px #CBBFAC,-5px -5px 12px #FFFFFF;
 }
 :root.dark {--ground:var(--paper)}
 body,:root:not(.dark) body {background:var(--ground)}
