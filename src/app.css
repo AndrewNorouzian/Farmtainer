@@ -1412,3 +1412,9 @@ body .button:not(:disabled):active,body .icon-button:active,.theme-switch:active
 .assistant-send:disabled{background:var(--paper);color:var(--muted);box-shadow:var(--pressed);cursor:default}
 .assistant-send svg{width:18px;height:18px}
 @media (max-width:600px){.assistant{right:8px;left:8px;bottom:8px;width:auto;height:calc(100dvh - 16px)}.assistant-launch{right:14px;bottom:14px}}
+.assistant-mic{width:46px;height:46px;flex:none;border:0;border-radius:14px;display:grid;place-items:center;background:var(--paper);color:var(--brand);cursor:pointer;box-shadow:var(--raised)}
+.assistant-mic[aria-pressed=true]{background:var(--alert);color:#FFFFFF;box-shadow:var(--pressed),0 0 0 4px color-mix(in srgb,var(--alert) 25%,transparent)}
+.assistant-mic:disabled{color:var(--muted);box-shadow:var(--pressed);cursor:default}
+.assistant-mic svg{width:19px;height:19px}
+.assistant-head .icon-button[aria-pressed=true]{color:var(--brand);box-shadow:var(--pressed)}
+.assistant-voice-note{margin:0;padding:0 16px 8px;font-size:13px;color:var(--warn)}

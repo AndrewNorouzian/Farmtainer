@@ -5,12 +5,33 @@
 // To use a real model later, replace interpret() with a call to your server,
 // expose the TOOLS below as tool definitions, and keep the confirm step.
 import {useEffect,useRef,useState,type FormEvent} from 'react'
-import {Bot,Send,X,Wrench} from 'lucide-react'
+import {Bot,Send,X,Wrench,Mic,MicOff,Volume2,VolumeX} from 'lucide-react'
 import {useFarm,run,irrigationBlock,limitFor,type Trainer} from './store'
 import {soilReading} from './monitoring'
 import {Button} from './button'
 
 const ACTOR='Assistant (demo)'
+const SPEAK_KEY='farm-assistant-speak'
+
+// ---- Voice: the browser's built-in speech recognition and speech synthesis ----
+// Speech recognition is not in TypeScript's DOM types, so it is typed minimally here.
+type Recognition={lang:string,interimResults:boolean,continuous:boolean,start():void,stop():void,abort():void,
+  onresult:((e:{resultIndex:number,results:ArrayLike<ArrayLike<{transcript:string}>&{isFinal:boolean}>})=>void)|null,
+  onerror:((e:{error:string})=>void)|null,onend:(()=>void)|null}
+const Recognizer:(new()=>Recognition)|undefined=typeof window==='undefined'?undefined:
+  ((window as unknown as Record<string,unknown>).SpeechRecognition??(window as unknown as Record<string,unknown>).webkitSpeechRecognition) as (new()=>Recognition)|undefined
+const canSpeak=typeof window!=='undefined'&&'speechSynthesis' in window
+function speak(text:string){
+  if(!canSpeak) return
+  try{
+    window.speechSynthesis.cancel()
+    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'
+    window.speechSynthesis.speak(u)
+  }catch{/* speech output is optional */}
+}
+function spokenReply(m:Omit<Message,'id'|'role'>){
+  return m.proposal?m.text+' Tap Confirm to go ahead.':m.text
+}
 
 type Proposal={kind:'start'|'stop',zone:number,minutes?:number,state:'pending'|'done'|'cancelled'|'failed',result?:string}
 type Message={id:number,role:'user'|'assistant',text:string,tools?:string[],proposal?:Proposal}
@@ -117,6 +138,11 @@ export function Assistant({t}:{t:Trainer}){
   const [open,setOpen]=useState(false)
   const [busy,setBusy]=useState(false)
   const [draft,setDraft]=useState('')
+  const [listening,setListening]=useState(false)
+  const [voiceNote,setVoiceNote]=useState('')
+  const [speakOn,setSpeakOn]=useState(()=>{try{return localStorage.getItem(SPEAK_KEY)==='on'}catch{return false}})
+  const recognition=useRef<Recognition|null>(null)
+  const speakRef=useRef(speakOn)
   const [messages,setMessages]=useState<Message[]>([{id:0,role:'assistant',text:`Hi, I'm the farm assistant for ${t.name}. Ask me about the farm, or tell me what to water. I'll always ask before changing anything.`}])
   const input=useRef<HTMLInputElement>(null)
   const launcher=useRef<HTMLButtonElement>(null)
@@ -128,17 +154,54 @@ export function Assistant({t}:{t:Trainer}){
     else if(restore.current){restore.current=false;launcher.current?.focus()}
   },[open])
   useEffect(()=>{list.current?.lastElementChild?.scrollIntoView({block:'end'})},[messages,busy])
-  function close(){restore.current=true;setOpen(false)}
+  function stopVoice(){recognition.current?.abort();recognition.current=null;setListening(false)}
+  function close(){stopVoice();if(canSpeak)window.speechSynthesis.cancel();restore.current=true;setOpen(false)}
+  useEffect(()=>()=>{recognition.current?.abort();if(canSpeak)window.speechSynthesis.cancel()},[])
+  useEffect(()=>{speakRef.current=speakOn;try{localStorage.setItem(SPEAK_KEY,speakOn?'on':'off')}catch{/* optional */};if(!speakOn&&canSpeak)window.speechSynthesis.cancel()},[speakOn])
+  function listen(){
+    if(!Recognizer) return
+    if(listening){recognition.current?.stop();return}
+    setVoiceNote('')
+    const r=new Recognizer()
+    r.lang='en-US'; r.interimResults=true; r.continuous=false
+    let finalText=''
+    r.onresult=e=>{
+      let interim=''
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const res=e.results[i]
+        if(res.isFinal) finalText+=res[0].transcript
+        else interim+=res[0].transcript
+      }
+      setDraft((finalText+interim).trim())
+    }
+    r.onerror=e=>{
+      setVoiceNote(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access is blocked. Allow it in your browser settings to use voice.':
+        e.error==='no-speech'?'I didn\'t hear anything. Tap the microphone and try again.':
+        e.error==='aborted'?'':'Voice input stopped. You can type instead.')
+    }
+    r.onend=()=>{
+      setListening(false); recognition.current=null
+      const text=finalText.trim()
+      if(text) ask(text)
+    }
+    recognition.current=r
+    try{r.start();setListening(true)}catch{setVoiceNote('Voice input isn\'t available right now. You can type instead.')}
+  }
   function push(m:Omit<Message,'id'>){setMessages(ms=>[...ms,{...m,id:nextId.current++}])}
   function ask(text:string){
     const clean=text.trim()
     if(!clean||busy) return
     push({role:'user',text:clean});setDraft('');setBusy(true)
     const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?150:650
-    setTimeout(()=>{push({role:'assistant',...interpret(latest(t.id),clean)});setBusy(false)},delay)
+    setTimeout(()=>{
+      const now=latest(t.id), reply=interpret(now,clean)
+      push({role:'assistant',...reply});setBusy(false)
+      if(speakRef.current) speak(spokenReply(reply))
+    },delay)
   }
   function submit(e:FormEvent){e.preventDefault();ask(draft)}
   function settle(id:number,state:Proposal['state'],result:string){
+    if(speakRef.current) speak(result.replace(/ Logged as .*$/,''))
     setMessages(ms=>ms.map(m=>m.id===id&&m.proposal?{...m,proposal:{...m.proposal,state,result}}:m))
   }
   function confirm(m:Message){
@@ -166,6 +229,7 @@ export function Assistant({t}:{t:Trainer}){
       <header className="assistant-head">
         <span className="assistant-avatar" aria-hidden="true"><Bot/></span>
         <div><strong>Farm assistant</strong><small>Demo · rule-based, no AI connected</small></div>
+        {canSpeak&&<button type="button" className="icon-button" aria-pressed={speakOn} aria-label="Read replies aloud" title={speakOn?'Reading replies aloud':'Read replies aloud'} onClick={()=>setSpeakOn(!speakOn)}>{speakOn?<Volume2/>:<VolumeX/>}</button>}
         <button type="button" className="icon-button" aria-label="Close farm assistant" onClick={close}><X/></button>
       </header>
       <ol className="assistant-log" ref={list} aria-live="polite" aria-label="Conversation" tabIndex={0}>
@@ -185,9 +249,11 @@ export function Assistant({t}:{t:Trainer}){
       {messages.length<3&&<div className="assistant-chips" aria-label="Suggestions">
         {suggestions(latest(t.id)).map(s=><button type="button" key={s} onClick={()=>ask(s)}>{s}</button>)}
       </div>}
+      {voiceNote&&<p className="assistant-voice-note" role="status">{voiceNote}</p>}
       <form className="assistant-form" onSubmit={submit}>
         <label className="sr-only" htmlFor="assistant-input">Message the farm assistant</label>
-        <input id="assistant-input" ref={input} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ask about the farm…" autoComplete="off" maxLength={300}/>
+        {Recognizer&&<button type="button" className="assistant-mic" aria-pressed={listening} aria-label={listening?'Stop listening':'Speak to the assistant'} title={listening?'Stop listening':'Speak'} onClick={listen} disabled={busy}>{listening?<MicOff/>:<Mic/>}</button>}
+        <input id="assistant-input" ref={input} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={listening?'Listening…':'Ask about the farm…'} autoComplete="off" maxLength={300}/>
         <button type="submit" className="assistant-send" aria-label="Send" disabled={!draft.trim()||busy}><Send/></button>
       </form>
     </section>}
