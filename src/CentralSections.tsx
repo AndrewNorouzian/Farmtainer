@@ -4,7 +4,6 @@ import {Button} from './button'
 import {nodeGroups,useFarm,type Trainer} from './store'
 import {ArrowUpRight,Cpu,Layers,LayoutGrid,Droplets,Radio,Sprout,Users as UsersIcon,UserRound,Settings as SettingsIcon,CreditCard,Receipt,History,Wallet} from 'lucide-react'
 import {Water} from './Water'
-import './central.css'
 
 export const centralTabs = [
   ['trainers','Tainers'],

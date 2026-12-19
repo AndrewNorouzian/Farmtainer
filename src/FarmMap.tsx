@@ -3,7 +3,6 @@ import {useState} from 'react'
 import {Cpu,Droplet,Layers,MapPin,TriangleAlert,Globe,LayoutGrid,SlidersHorizontal,Settings} from 'lucide-react'
 import {selectedPump,pumpUnavailable,type Trainer} from './store'
 import {soilReading} from './monitoring'
-import './farm-map.css'
 import {SatelliteMap,equipmentLayer,mapLayers,type MapLayer} from './SatelliteMap'
 
 function deviceState(device:Trainer['devices'][number],activeZone:string|undefined,t:Trainer) {

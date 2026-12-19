@@ -62,7 +62,7 @@ On Node.js 22, add `--experimental-strip-types` after `node`.
 
 ## Design
 
-The visual theme is soft neumorphism on warm sand (`#ECE6DC`), with light and dark modes. It lives in [`src/neumorphic.css`](src/neumorphic.css), which loads last and overrides the shared tokens from the earlier stylesheets.
+The visual theme is soft neumorphism on warm sand (`#ECE6DC`), with light and dark modes. All styles live in one file, [`src/app.css`](src/app.css). Its last section holds the design settings: change the custom properties there to restyle the whole app.
 
 | Colour | Hex | Used for |
 | --- | --- | --- |
