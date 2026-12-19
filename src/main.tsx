@@ -247,6 +247,7 @@ function App(){
   if(centralTabs.some(([id])=>id===page)) return <>
     {trainers.filter(item=>item.queue.length||item.review).map(item=><div key={item.id} className="workspace"><RunBanner t={item}/></div>)}
     <Directory page={page} title={title} trainers={trainers} dark={dark} toggleTheme={()=>setDark(!dark)} create={()=>edit({kind:'trainer'})}/>
+    <Assistant key="all" scope="all"/>
     {editor&&<EditDialog editor={editor} t={t} close={()=>edit(undefined)}/>}
   </>
   return <div className={compact?"shell compact":"shell"}>
@@ -326,7 +327,7 @@ function App(){
         })}{['Asset Management','Inventory Management'].map(name=><Row key={name} name={name}><Status label="Planned"/></Row>)}</Panel>}
       </main>
     </div>
-    <Assistant key={t.id} t={t}/>
+    <Assistant key={t.id} scope={t.id}/>
     {editor&&<EditDialog editor={editor} t={t} close={()=>edit(undefined)}/>}
   </div>
 }

@@ -33,19 +33,20 @@ function spokenReply(m:Omit<Message,'id'|'role'>){
   return m.proposal?m.text+' Tap Confirm to go ahead.':m.text
 }
 
-type Proposal={kind:'start'|'stop',zone:number,minutes?:number,state:'pending'|'done'|'cancelled'|'failed',result?:string}
+type Proposal={kind:'start'|'stop',tid:string,zone:number,minutes?:number,state:'pending'|'done'|'cancelled'|'failed',result?:string}
 type Message={id:number,role:'user'|'assistant',text:string,tools?:string[],proposal?:Proposal}
 
 // ---- Tools: read-only views of the farm, and the two actions ----
 const latest=(id:string)=>useFarm.getState().trainers.find(item=>item.id===id)!
 
 function farmStatus(t:Trainer){
+  if(!t.zones.length) return `${t.name} has no growing areas or devices yet. Open it and add an area in Zones to get started.`
   const online=t.devices.filter(d=>d.status==='Online').length
   const offline=t.devices.filter(d=>d.status!=='Online')
   const running=t.queue.length?t.zones[t.queue[0]].name:''
   const blocked=t.zones.map((z,i)=>[z.name,irrigationBlock(t,i)] as const).filter(([,b])=>b)
   const lines=[
-    `${t.name} has ${t.zones.length} growing area${t.zones.length===1?'':'s'} and ${online} of ${t.devices.length} devices online.`,
+    `${t.name} has ${t.zones.length} growing area${t.zones.length===1?'':'s'} and ${t.devices.length?`${online} of ${t.devices.length} devices online`:'no devices yet'}.`,
     running?`${running} is watering now${t.queue.length>1?`, with ${t.queue.length-1} waiting`:''}.`:'Nothing is watering right now.',
   ]
   if(offline.length) lines.push(`Needs attention: ${offline.map(d=>`${d.name} (${d.status.toLowerCase()})`).join(', ')}.`)
@@ -106,7 +107,7 @@ function interpret(t:Trainer,text:string):Omit<Message,'id'|'role'>{
   if(/\b(stop|cancel|halt|turn off|end)\b/.test(q)){
     const target=zone>=0&&t.queue.includes(zone)?zone:t.queue[0]
     if(target===undefined) return {text:'Nothing is watering or queued right now, so there is nothing to stop.',tools:['get_farm_status']}
-    return {text:`I can stop ${t.zones[target].name}${t.queue[0]===target?', which is watering now':', which is waiting in the queue'}.`,tools:['get_farm_status'],proposal:{kind:'stop',zone:target,state:'pending'}}
+    return {text:`I can stop ${t.zones[target].name}${t.queue[0]===target?', which is watering now':', which is waiting in the queue'}.`,tools:['get_farm_status'],proposal:{kind:'stop',tid:t.id,zone:target,state:'pending'}}
   }
   if(/\b(water|irrigate|start|run)\b/.test(q)){
     if(zone<0) return {text:`Which area should I water? ${t.zones.map(z=>z.name).join(', ')}.`,tools:['list_zones']}
@@ -117,7 +118,7 @@ function interpret(t:Trainer,text:string):Omit<Message,'id'|'role'>{
     const asked=minutesMatch?parseInt(minutesMatch[1]):15
     const minutes=Math.max(1,Math.min(asked,limit))
     const note=minutesMatch?(asked>limit?` That's capped at its ${limit}-minute limit.`:''):' You didn\'t give a duration, so I\'ve suggested 15 minutes.'
-    return {text:`I can start ${t.zones[zone].name} for ${minutes} minutes${t.queue.length?`; it will wait behind ${t.zones[t.queue[0]].name}`:''}.${note}`,tools:['get_zone','check_run_rules'],proposal:{kind:'start',zone,minutes,state:'pending'}}
+    return {text:`I can start ${t.zones[zone].name} for ${minutes} minutes${t.queue.length?`; it will wait behind ${t.zones[t.queue[0]].name}`:''}.${note}`,tools:['get_zone','check_run_rules'],proposal:{kind:'start',tid:t.id,zone,minutes,state:'pending'}}
   }
   if(/\b(offline|down|broken|unavailable|alert|alerts|fault)\b/.test(q)) return {text:offlineReport(t),tools:['list_devices']}
   if(/\b(log|history|happened|activity|recent)\b/.test(q)) return {text:activityReport(t),tools:['get_activity_log']}
@@ -134,7 +135,68 @@ function suggestions(t:Trainer){
   return ['How\'s the farm?',driest&&`Why is ${driest} dry?`,ready&&`Water ${ready} for 10 minutes`,'What\'s offline?'].filter(Boolean) as string[]
 }
 
-export function Assistant({t}:{t:Trainer}){
+// ---- Across all Tainers (the main page) ----
+const allTrainers=()=>useFarm.getState().trainers
+function findTrainer(ts:Trainer[],text:string){
+  const lower=text.toLowerCase()
+  return ts.find(t=>lower.includes(t.name.toLowerCase()))??ts.find(t=>t.name.toLowerCase().split(/\s+/).some(w=>w.length>3&&!['farm','garden','greenhouse','creek'].includes(w)&&lower.includes(w)))
+}
+function interpretAll(ts:Trainer[],text:string):Omit<Message,'id'|'role'>{
+  if(ts.length===1) return interpret(ts[0],text)
+  if(!ts.length) return {text:'You have no Tainers yet. Create one with New Tainer and I can help you run it.'}
+  const named=findTrainer(ts,text)
+  if(named){
+    const r=interpret(named,text)
+    return prefix(named,r.text.startsWith('I\'m a simple demo')?{text:farmStatus(named),tools:['get_farm_status']}:r)
+  }
+  const matches=ts.map(t=>({t,zone:findZone(t,text)})).filter(m=>m.zone>=0)
+  if(matches.length===1) return prefix(matches[0].t,interpret(matches[0].t,text))
+  if(matches.length>1) return {text:`${matches[0].t.zones[matches[0].zone].name} exists in more than one Tainer: ${matches.map(m=>m.t.name).join(', ')}. Which one do you mean?`,tools:['list_tainers']}
+  const q=text.toLowerCase()
+  if(/\b(stop|cancel|halt|turn off|end)\b/.test(q)){
+    const running=ts.filter(t=>t.queue.length)
+    if(!running.length) return {text:'Nothing is watering or queued in any Tainer right now.',tools:['list_tainers']}
+    if(running.length===1) return prefix(running[0],interpret(running[0],text))
+    return {text:`Runs are active in ${running.map(t=>`${t.name} (${t.zones[t.queue[0]].name})`).join(' and ')}. Which should I stop?`,tools:['list_tainers']}
+  }
+  if(/\b(water|irrigate|start|run)\b/.test(q)) return {text:'Which area should I water? '+ts.map(t=>`${t.name}: ${t.zones.map(z=>z.name).join(', ')||'no areas yet'}`).join('. ')+'.',tools:['list_tainers','list_zones']}
+  if(/\b(offline|down|broken|unavailable|alert|alerts|fault|attention)\b/.test(q)){
+    const down=ts.flatMap(t=>t.devices.filter(d=>d.status!=='Online').map(d=>`${d.name} at ${t.name} (${d.status.toLowerCase()})`))
+    return {text:down.length?`${down.length} device${down.length===1?' is':'s are'} not online: ${down.join('; ')}.`:'All devices in every Tainer are online.',tools:['list_tainers','list_devices']}
+  }
+  if(/\b(log|history|happened|activity|recent)\b/.test(q)){
+    const logs=ts.flatMap(t=>t.logs.slice(0,4).map(l=>({...l,farm:t.name}))).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,4)
+    return {text:logs.length?'Most recent activity: '+logs.map(l=>`${l.label}${l.zone?' · '+l.zone:''} at ${l.farm}`).join('; ')+'.':'No activity recorded in any Tainer yet.',tools:['list_tainers','get_activity_log']}
+  }
+  if(/\b(help|what can you|who are you|hello|hi)\b/.test(q)) return interpret(ts[0],text)
+  return {text:`You have ${ts.length} Tainers. `+ts.map(t=>{
+    const online=t.devices.filter(d=>d.status==='Online').length
+    return `${t.name}: ${t.devices.length?`${online} of ${t.devices.length} devices online`:'no devices yet'}, ${t.queue.length?t.zones[t.queue[0]].name+' watering':'nothing watering'}`
+  }).join('. ')+'. Name a Tainer or an area for details.',tools:['list_tainers','get_farm_status']}
+}
+function prefix(t:Trainer,m:Omit<Message,'id'|'role'>){
+  return m.text.startsWith(t.name)?m:{...m,text:`${t.name}: ${m.text}`}
+}
+function suggestionsAll(ts:Trainer[]){
+  if(ts.length===1) return suggestions(ts[0])
+  const s=['How are my farms?','What needs attention?']
+  for(const t of ts){
+    const ready=t.zones.find((_,i)=>!irrigationBlock(t,i))
+    if(ready){s.push(`Water ${ready.name} at ${t.name} for 10 minutes`);break}
+  }
+  return s
+}
+
+// scope: one Tainer's id (inside its workspace) or 'all' (the main page)
+export function Assistant({scope}:{scope:string}){
+  const trainersNow=useFarm(state=>state.trainers)
+  const inScope=()=>scope==='all'?allTrainers():[latest(scope)].filter(Boolean)
+  const title=scope==='all'?(trainersNow.length===1?trainersNow[0].name:`your ${trainersNow.length} Tainers`):latest(scope)?.name
+  function proposalLabel(p:Proposal){
+    const tr=trainersNow.find(x=>x.id===p.tid), zone=tr?.zones[p.zone]?.name
+    const where=scope==='all'&&trainersNow.length>1&&tr?` · ${tr.name}`:''
+    return (p.kind==='start'?`Start ${zone} · ${p.minutes} min`:`Stop ${zone}`)+where
+  }
   const [open,setOpen]=useState(false)
   const [busy,setBusy]=useState(false)
   const [draft,setDraft]=useState('')
@@ -143,7 +205,7 @@ export function Assistant({t}:{t:Trainer}){
   const [speakOn,setSpeakOn]=useState(()=>{try{return localStorage.getItem(SPEAK_KEY)==='on'}catch{return false}})
   const recognition=useRef<Recognition|null>(null)
   const speakRef=useRef(speakOn)
-  const [messages,setMessages]=useState<Message[]>([{id:0,role:'assistant',text:`Hi, I'm the farm assistant for ${t.name}. Ask me about the farm, or tell me what to water. I'll always ask before changing anything.`}])
+  const [messages,setMessages]=useState<Message[]>([{id:0,role:'assistant',text:`Hi, I'm the farm assistant for ${title}. Ask me about ${scope==='all'&&trainersNow.length>1?'your farms':'the farm'}, or tell me what to water. I'll always ask before changing anything.`}])
   const input=useRef<HTMLInputElement>(null)
   const launcher=useRef<HTMLButtonElement>(null)
   const list=useRef<HTMLOListElement>(null)
@@ -194,7 +256,7 @@ export function Assistant({t}:{t:Trainer}){
     push({role:'user',text:clean});setDraft('');setBusy(true)
     const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?150:650
     setTimeout(()=>{
-      const now=latest(t.id), reply=interpret(now,clean)
+      const reply=interpretAll(inScope(),clean)
       push({role:'assistant',...reply});setBusy(false)
       if(speakRef.current) speak(spokenReply(reply))
     },delay)
@@ -206,20 +268,20 @@ export function Assistant({t}:{t:Trainer}){
   }
   function confirm(m:Message){
     const p=m.proposal!
-    const before=latest(t.id)
+    const before=latest(p.tid)
     const name=before.zones[p.zone]?.name
     if(p.kind==='start'){
       const block=irrigationBlock(before,p.zone)
       if(block) return settle(m.id,'failed',`Couldn't start ${name}: ${block.toLowerCase()}.`)
       run(before,p.zone,false,undefined,ACTOR,p.minutes)
-      const after=latest(t.id)
+      const after=latest(p.tid)
       const pos=after.queue.indexOf(p.zone)
       if(pos<0) return settle(m.id,'failed',`${name} didn't start. Check Reports & logs for the reason.`)
       settle(m.id,'done',pos===0?`Started ${name} for ${p.minutes} min. Logged as "${ACTOR}".`:`Queued ${name} (position ${pos+1}). Logged as "${ACTOR}".`)
     }else{
       if(!before.queue.includes(p.zone)) return settle(m.id,'failed',`${name} isn't running or queued any more.`)
       run(before,p.zone,false,undefined,ACTOR)
-      const after=latest(t.id)
+      const after=latest(p.tid)
       settle(m.id,after.queue.includes(p.zone)?'failed':'done',after.queue.includes(p.zone)?`Couldn't stop ${name}.`:`Stopped ${name}. Logged as "${ACTOR}".`)
     }
   }
@@ -237,7 +299,7 @@ export function Assistant({t}:{t:Trainer}){
           {m.tools&&<p className="assistant-tools"><Wrench aria-hidden="true"/>Checked {m.tools.join(', ').replaceAll('_',' ')}</p>}
           <p>{m.text}</p>
           {m.proposal&&<div className="assistant-proposal" data-state={m.proposal.state}>
-            <strong>{m.proposal.kind==='start'?`Start ${t.zones[m.proposal.zone]?.name} · ${m.proposal.minutes} min`:`Stop ${t.zones[m.proposal.zone]?.name}`}</strong>
+            <strong>{proposalLabel(m.proposal)}</strong>
             {m.proposal.state==='pending'?<div className="assistant-actions">
               <Button variant="default" onClick={()=>confirm(m)}>Confirm</Button>
               <Button onClick={()=>settle(m.id,'cancelled','Cancelled. Nothing was changed.')}>Cancel</Button>
@@ -247,7 +309,7 @@ export function Assistant({t}:{t:Trainer}){
         {busy&&<li className="assistant-msg from-agent typing"><p>Checking the farm…</p></li>}
       </ol>
       {messages.length<3&&<div className="assistant-chips" aria-label="Suggestions">
-        {suggestions(latest(t.id)).map(s=><button type="button" key={s} onClick={()=>ask(s)}>{s}</button>)}
+        {suggestionsAll(inScope()).map(s=><button type="button" key={s} onClick={()=>ask(s)}>{s}</button>)}
       </div>}
       {voiceNote&&<p className="assistant-voice-note" role="status">{voiceNote}</p>}
       <form className="assistant-form" onSubmit={submit}>
