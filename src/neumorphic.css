@@ -19,10 +19,10 @@
   font-family:"Plus Jakarta Sans Variable","Inter Variable","Vazirmatn Variable","Segoe UI",sans-serif;
 }
 :root {
-  --paper:#F4F1EC;
-  --glass:#F4F1EC;
-  --dense:#F4F1EC;
-  --white:#F4F1EC;
+  --paper:#ECE6DC;
+  --glass:#ECE6DC;
+  --dense:#ECE6DC;
+  --white:#ECE6DC;
   --ink:#1F2A3A;
   --muted:#4A5668;
   --line:#E8EDF3;
@@ -59,18 +59,18 @@
   --pressed:inset 4px 4px 9px var(--nm-dark),inset -4px -4px 9px var(--nm-light);
   --lift:10px 10px 22px var(--nm-dark),-10px -10px 22px var(--nm-light);
 }
-/* Light mode: one warm-sand material (#F4F1EC) for ground and
-   surfaces. Depth comes only from a white highlight and a stone-grey shadow. */
+/* Light mode: one warm-sand material (#ECE6DC) for ground and surfaces.
+   Contrast comes from a strong white highlight and a deep sand shadow. */
 :root:not(.dark) {
-  --ground:#F4F1EC;
-  --pressed:inset 3px 3px 7px #DCD6CB,inset -3px -3px 7px #FFFFFF;
-  --lift:9px 9px 22px #D9D2C6,-9px -9px 22px #FFFFFF,inset 1px 1px 0 #FFFFFFCC,inset -1px -1px 0 #0000000D;
-  --raised:5px 5px 12px #D9D2C6,-5px -5px 12px #FFFFFF,inset 1px 1px 0 #FFFFFFB3;
+  --ground:#ECE6DC;
+  --pressed:inset 3px 3px 7px #D2C7B6,inset -3px -3px 7px #FFFFFF;
+  --lift:9px 9px 22px #CBBFAC,-9px -9px 22px #FFFFFF,inset 1px 1px 0 #FFFFFFCC,inset -1px -1px 0 #00000012;
+  --raised:5px 5px 12px #CBBFAC,-5px -5px 12px #FFFFFF,inset 1px 1px 0 #FFFFFFB3;
 }
 :root.dark {--ground:var(--paper)}
 body,:root:not(.dark) body {background:var(--ground)}
-:root:not(.dark) .account-bar,:root:not(.dark) .workspace .topbar {box-shadow:0 1px 0 #E8E3DA,0 6px 18px #2A282212}
-:root:not(.dark) .shell aside {box-shadow:1px 0 0 #E8E3DA,6px 0 18px #2A282212}
+:root:not(.dark) .account-bar,:root:not(.dark) .workspace .topbar {box-shadow:0 1px 0 #E2DBCF,0 6px 18px #2A282212}
+:root:not(.dark) .shell aside {box-shadow:1px 0 0 #E2DBCF,6px 0 18px #2A282212}
 body {color:var(--ink)}
 ::selection {background:var(--brand);color:var(--on-accent)}
 :where(button,a,input,select,summary):focus-visible,body :is(button,a,input,select):focus-visible,
