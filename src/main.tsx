@@ -15,6 +15,7 @@ import {SatelliteMap} from './SatelliteMap'
 import {TrainerPhotoSettings} from './TrainerPhotoSettings'
 import {Directory} from './Directory'
 import {centralTabs} from './CentralSections'
+import {Assistant} from './Assistant'
 import '@fontsource-variable/plus-jakarta-sans'
 
 const pages=[
@@ -324,6 +325,7 @@ function App(){
         })}{['Asset Management','Inventory Management'].map(name=><Row key={name} name={name}><Status label="Planned"/></Row>)}</Panel>}
       </main>
     </div>
+    <Assistant key={t.id} t={t}/>
     {editor&&<EditDialog editor={editor} t={t} close={()=>edit(undefined)}/>}
   </div>
 }
