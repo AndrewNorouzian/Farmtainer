@@ -2,7 +2,9 @@
 
 **v0.1.0 · Frontend MVP**
 
-[Open the live demo](https://andrewnorouzian.github.io/Farmtainer/)
+[Open the live demo](https://andrewnorouzian.github.io/Farmtainer/) · [Open version 2](https://andrewnorouzian.github.io/Farmtainer/v2/)
+
+Version 2 is a prebuilt copy in `public/v2`. Its source is not in this repository.
 
 The Farm Tainers is an English-language workspace for managing farms, greenhouses, gardens, and custom growing sites. Each site is called a **Tainer**. This release runs entirely in the browser with sample data and simulated operations.
 
